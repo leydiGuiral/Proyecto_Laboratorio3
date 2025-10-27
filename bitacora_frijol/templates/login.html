@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Iniciar sesión</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e8f5e9; /* Verde claro */
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente amigable para niños */
+        }
+        .container {
+            max-width: 500px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+        }
+        h1 {
+            color: #388e3c; /* Verde oscuro */
+        }
+        .btn-primary {
+            background-color: #4caf50; /* Verde brillante */
+            border-color: #4caf50;
+        }
+        .btn-primary:hover {
+            background-color: #388e3c;
+        }
+        a {
+            color: #388e3c;
+        }
+        a:hover {
+            color: #1b5e20;
+        }
+        .alert-warning {
+            color: #ffffff; /* Cambia el texto a blanco */
+            background-color: #de4745; /* Rojo brillante */
+            text-align: center; /* Centra el texto */
+            font-weight: bold; /* Hace el texto más llamativo */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">🌱 Iniciar sesión</h1>
+        <form method="POST" class="mt-4">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">Usuario:</label>
+                <input type="text" name="username" id="username" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña:</label>
+                <input type="password" name="password" id="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">🌱 Iniciar sesión</button>
+        </form>
+        <p class="text-center mt-3">¿No tienes cuenta? <a href="{% url 'register' %}" class="text-decoration-none">Regístrate aquí</a></p>
+        {% for message in messages %}
+            <div class="alert alert-warning mt-3">{{ message }}</div>
+        {% endfor %}
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

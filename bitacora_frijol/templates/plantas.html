@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plantas</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fffde7; /* Amarillo claro */
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        .container {
+            max-width: 700px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+            padding: 25px;
+        }
+        h1 {
+            color: #fbc02d; /* Amarillo oscuro */
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+        }
+        p {
+            color: #616161; /* Gris oscuro */
+            font-size: 18px;
+        }
+        /*  Estilo de botones suaves y redondeados */
+        .btn {
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.15);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .btn-success {
+            background-color: #81c784; /* Verde pastel */
+            color: #080808;
+        }
+        .btn-success:hover {
+            background-color: #66bb6a;
+        }
+        .btn-primary {
+            background-color: #64b5f6; /* Azul pastel */
+            color: #0d0c0c;
+        }
+        .btn-primary:hover {
+            background-color: #42a5f5;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-img-top {
+            max-height: 200px;
+            object-fit: cover;
+            object-position: bottom;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        /*  Contenedor de botones en una misma línea */
+        .botones-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">🌿 Plantas Registradas</h1>
+
+        <!-- Botones uno al lado del otro -->
+        <div class="botones-container">
+            <a href="{% url 'registrar_planta' %}" class="btn btn-success">🌱 Registrar nueva planta</a>
+            <a href="{% url 'home' %}" class="btn btn-primary">🏡 Volver al Home</a>
+        </div>
+
+        <div class="row">
+            {% for planta in plantas %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm">
+                        {% if planta.foto_inicial %}
+                            <img src="{{ planta.foto_inicial.url }}" class="card-img-top" alt="Foto de {{ planta.nombre }}">
+                        {% endif %}
+                        <div class="card-body text-center">
+                            <h5 class="card-title">{{ planta.nombre }}</h5>
+                            <p class="card-text"><strong>Condiciones iniciales:</strong> {{ planta.condiciones_iniciales }}</p>
+                            <p class="card-text"><strong>Número de hojas:</strong> {{ planta.num_hojas }}</p>
+                            <p class="card-text"><strong>Cliente:</strong> {{ planta.nombre_cliente }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registrar Planta</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">🌱 Registrar Planta</h1>
+        <form method="POST" enctype="multipart/form-data" class="mt-4">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre de la planta:</label>
+                <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Ejemplo: Frijolito" required>
+            </div>
+            <div class="mb-3">
+                <label for="condiciones_iniciales" class="form-label">Condiciones iniciales:</label>
+                <textarea name="condiciones_iniciales" id="condiciones_iniciales" class="form-control" rows="4" placeholder="Describe las condiciones iniciales..." required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="num_hojas" class="form-label">Número de hojas:</label>
+                <input type="number" name="num_hojas" id="num_hojas" class="form-control" placeholder="Ejemplo: 2" required>
+            </div>
+            <div class="mb-3">
+                <label for="foto_inicial" class="form-label">Foto inicial:</label>
+                <input type="file" name="foto_inicial" id="foto_inicial" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-success w-100">🌱 Registrar Planta</button>
+        </form>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

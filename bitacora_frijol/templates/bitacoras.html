@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bitácoras</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fffde7; /* Amarillo claro */
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        .container {
+            max-width: 800px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+        }
+        h1 {
+            color: #fbc02d; /* Amarillo oscuro */
+        }
+        p {
+            color: #616161; /* Gris oscuro */
+            font-size: 18px;
+        }
+        .btn-primary {
+            background-color: #2196f3;
+            border-color: #2196f3;
+        }
+        .btn-primary:hover {
+            background-color: #1976d2;
+        }
+        .btn-success {
+            background-color: #4caf50;
+            border-color: #4caf50;
+        }
+        .btn-success:hover {
+            background-color: #388e3c;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .seguimiento-list {
+            background-color: #f1f8e9;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .seguimiento-item {
+            border-bottom: 1px dashed #ccc;
+            padding: 5px 0;
+            font-size: 15px;
+        }
+        .seguimiento-item:last-child {
+            border-bottom: none;
+        }
+        .seguimiento-item img {
+            width: 80px;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">📖 Bitácoras Registradas</h1>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'crear_bitacora' %}" class="btn btn-success mb-4">📗 Crear nueva bitácora</a>
+        </div>
+
+        {% for bitacora in bitacoras %}
+        <div class="card p-3">
+            <h4>{{ bitacora.nombre_frijol }}</h4>
+            <p><strong>Descripción inicial:</strong> {{ bitacora.descripcion_inicial }}</p>
+            <p><strong>Fecha de inicio:</strong> {{ bitacora.fecha_inicio|date:"M. d, Y" }}</p>
+            {% if bitacora.fecha_final %}
+                <p><strong>Fecha final:</strong> {{ bitacora.fecha_final|date:"M. d, Y" }}</p>
+            {% endif %}
+            <p><strong>Planta asociada:</strong> {{ bitacora.planta_asociada }}</p>
+            <p><strong>Usuario:</strong> {{ bitacora.usuario.username }}</p>
+
+            <!-- 🔹 Sección de seguimientos -->
+            <div class="seguimiento-list">
+                <h6>📊 Seguimientos registrados:</h6>
+                {% if bitacora.seguimientos.all %}
+                    {% for s in bitacora.seguimientos.all %}
+                        <div class="seguimiento-item">
+                            <strong>Día:</strong> {{ s.dia }} |
+                            <strong>Altura:</strong> {{ s.altura }} cm |
+                            <strong>Agua:</strong> {{ s.cantidad_agua }} ml |
+                            <strong>Estado:</strong> {{ s.estado }}
+                            {% if s.foto %}
+                                <br><img src="{{ s.foto.url }}" alt="Foto seguimiento {{ s.dia }}">
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">🌱 No hay seguimientos registrados aún.</p>
+                {% endif %}
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'registrar_seguimiento' bitacora.id %}" class="btn btn-success">Registrar Seguimiento</a>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="text-center mt-4">
+            <a href="{% url 'home' %}" class="btn btn-primary">🏠 Volver al Home</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

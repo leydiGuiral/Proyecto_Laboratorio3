@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inicio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fffde7; /* Amarillo claro */
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        .container {
+            max-width: 700px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+        }
+        h1 {
+            color: #fbc02d; /* Amarillo oscuro */
+        }
+        p {
+            color: #616161; /* Gris oscuro */
+            font-size: 18px;
+        }
+        .option-card {
+            border-radius: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        .option-icon {
+            font-size: 3rem;
+        }
+        .plantas {
+            background-color: #e8f5e9; /* Verde claro */
+            border: 2px solid #81c784;
+        }
+        .bitacoras {
+            background-color: #e3f2fd; /* Azul claro */
+            border: 2px solid #64b5f6;
+        }
+        h2 {
+            color: #fbc02d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">🌱 Bienvenido, {{ request.user.username }}</h1>
+        <p class="mt-4">
+            Esta bitácora está diseñada para ayudarte a registrar y seguir el crecimiento de tu frijol. 
+            ¡Explora y aprende mientras cuidas de tu frijol!
+        </p>
+
+        <div class="text-center mt-4">
+            <h2 class="text-center mb-4">Elige una opción</h2>
+            <div class="d-flex justify-content-center flex-wrap gap-4">
+                <a href="{% url 'plantas' %}" class="text-decoration-none text-dark">
+                    <div class="option-card plantas p-4">
+                        <div class="option-icon">🌿</div>
+                        <h5 class="mt-2 fw-bold">Ir a Plantas</h5>
+                    </div>
+                </a>
+                <a href="{% url 'bitacoras' %}" class="text-decoration-none text-dark">
+                    <div class="option-card bitacoras p-4">
+                        <div class="option-icon">📔</div>
+                        <h5 class="mt-2 fw-bold">Ir a Bitácoras</h5>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

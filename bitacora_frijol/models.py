@@ -5,10 +5,10 @@ from django.dispatch import receiver
 
 # Modelo Usuario
 class Usuario(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)  # Relación con el modelo User
-    nombre = models.CharField(max_length=100)
-    correo = models.EmailField(unique=True)
-    codigo_estudiantil = models.CharField(max_length=20, unique=True)
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    nombre = models.CharField(max_length=100)  # NO unique=True
+    correo = models.CharField(max_length=100) 
+
 
     def __str__(self):
         return self.nombre
@@ -17,8 +17,6 @@ class Usuario(models.Model):
 class Planta(models.Model):
     nombre = models.CharField(max_length=100)
     condiciones_iniciales = models.TextField()
-    num_hojas = models.IntegerField()
-    nombre_cliente = models.CharField(max_length=100)
     foto_inicial = models.ImageField(upload_to='plantas/', null=True, blank=True)  # Nueva foto inicial
 
     def __str__(self):
@@ -43,21 +41,20 @@ class Bitacora(models.Model):
 
 
 # Modelo Seguimiento
+
 class Seguimiento(models.Model):
-    dia = models.IntegerField()
+    fecha = models.DateField()
+    numero_dia = models.IntegerField()
     altura = models.FloatField()
     metodo_riego = models.CharField(max_length=100)
-    observacion = models.TextField()
-    descripcion = models.TextField()
-    estado = models.CharField(max_length=50)
+    descripcion_avance = models.TextField()
     cantidad_agua = models.FloatField()
-    fecha_riego = models.DateField()
     foto = models.ImageField(upload_to='seguimientos/', null=True, blank=True)
     bitacora = models.ForeignKey(Bitacora, on_delete=models.CASCADE, related_name='seguimientos')
 
-
     def __str__(self):
-        return f"Seguimiento Día {self.dia} - Bitácora {self.bitacora.nombre_frijol}"
+        return f"Seguimiento Día {self.numero_dia} - {self.bitacora.planta.nombre}"
+
 
 # Crear automáticamente un objeto Usuario cuando se crea un nuevo User
 @receiver(post_save, sender=User)

@@ -39,39 +39,27 @@
             background-color: #e8f5e9; /* Verde claro */
             border: 2px solid #81c784;
         }
-        .bitacoras {
-            background-color: #e3f2fd; /* Azul claro */
-            border: 2px solid #64b5f6;
-        }
         h2 {
             color: #fbc02d;
         }
     </style>
 </head>
 <body>
-    <div class="container mt-5">
+    <div class="container mt-5 text-center">
         <h1 class="text-center">🌱 Bienvenido, {{ request.user.username }}</h1>
         <p class="mt-4">
-            Esta bitácora está diseñada para ayudarte a registrar y seguir el crecimiento de tu frijol. 
-            ¡Explora y aprende mientras cuidas de tu frijol!
+            Esta bitácora está diseñada para ayudarte a registrar y seguir el crecimiento de tus plantas. 
+            ¡Explora y aprende mientras las cuidas!
         </p>
 
-        <div class="text-center mt-4">
-            <h2 class="text-center mb-4">Elige una opción</h2>
-            <div class="d-flex justify-content-center flex-wrap gap-4">
-                <a href="{% url 'plantas' %}" class="text-decoration-none text-dark">
-                    <div class="option-card plantas p-4">
-                        <div class="option-icon">🌿</div>
-                        <h5 class="mt-2 fw-bold">Ir a Plantas</h5>
-                    </div>
-                </a>
-                <a href="{% url 'bitacoras' %}" class="text-decoration-none text-dark">
-                    <div class="option-card bitacoras p-4">
-                        <div class="option-icon">📔</div>
-                        <h5 class="mt-2 fw-bold">Ir a Bitácoras</h5>
-                    </div>
-                </a>
-            </div>
+        <h2 class="text-center mb-4"></h2>
+        <div class="d-flex justify-content-center">
+            <a href="{% url 'plantas' %}" class="text-decoration-none text-dark">
+                <div class="option-card plantas p-4">
+                    <div class="option-icon">🌿</div>
+                    <h5 class="mt-2 fw-bold">Ir a Plantas</h5>
+                </div>
+            </a>
         </div>
     </div>
 

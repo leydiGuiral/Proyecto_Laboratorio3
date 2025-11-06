@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-success">🌱 Bitácora de la Planta: {{ planta.nombre }}</h2>
+    <hr class="w-50 mx-auto border-success">
+
+    <!-- 🔙 Botón para volver a la lista de plantas -->
+    <a href="{% url 'plantas' %}" class="btn btn-outline-success mt-2">
+      ← Volver a Plantas
+    </a>
+  </div>
+
+  {% for bitacora in bitacoras %}
+  <div class="card shadow-sm mb-4 border-success-subtle">
+    <div class="card-body">
+      <h4 class="card-title text-success fw-semibold">{{ bitacora.nombre_frijol }}</h4>
+      <p class="text-muted mb-1">
+        <strong>Inicio:</strong> {{ bitacora.fecha_inicio|date:"d M Y" }} |
+        <strong>Fin:</strong> {{ bitacora.fecha_final|default:"No finalizada" }}
+      </p>
+      <p>{{ bitacora.descripcion_inicial }}</p>
+
+      <hr>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0 text-success">📋 Seguimientos</h5>
+        <a href="{% url 'agregar_seguimiento' bitacora.id %}" class="btn btn-success">
+          ➕ Agregar seguimiento
+        </a>
+      </div>
+
+      {% if bitacora.seguimientos.all %}
+      <div class="row">
+        {% for s in bitacora.seguimientos.all %}
+        <div class="col-md-6 mb-3">
+          <div class="card border-light shadow-sm h-100">
+            <div class="card-body">
+              <h6 class="fw-bold text-success mb-2">
+                Día {{ s.numero_dia }} — {{ s.fecha|date:"d M Y" }}
+              </h6>
+              <p class="mb-1">🌿 <strong>Altura:</strong> {{ s.altura }} cm</p>
+              <p class="mb-1">💧 <strong>Riego:</strong> {{ s.metodo_riego }} — {{ s.cantidad_agua }} L</p>
+              <p class="mb-2">📝 {{ s.descripcion_avance }}</p>
+              {% if s.foto %}
+              <div class="text-center">
+                <img src="{{ s.foto.url }}" class="img-fluid rounded shadow-sm" style="max-height: 200px;">
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="alert alert-light text-center border border-success-subtle">
+        🌾 Aún no hay seguimientos registrados.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

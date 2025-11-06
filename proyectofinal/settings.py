@@ -83,6 +83,7 @@ DATABASES = {
         'PASSWORD': '',             # Contraseña de MySQL (por defecto está vacía en XAMPP)
         'HOST': '127.0.0.1',        # Dirección del servidor MySQL
         'PORT': '3306',             # Puerto de MySQL (por defecto en XAMPP)
+        
     }
 }
 

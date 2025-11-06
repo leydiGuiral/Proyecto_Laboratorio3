@@ -14,10 +14,15 @@
             background-color: #ffffff;
             border-radius: 15px;
             box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-            padding: 20px;
+            padding: 25px;
         }
         h1 {
             color: #388e3c; /* Verde oscuro */
+            font-weight: bold;
+        }
+        label {
+            font-weight: bold;
+            color: #2e7d32;
         }
         .btn-success {
             background-color: #4caf50; /* Verde brillante */
@@ -35,30 +40,57 @@
 </head>
 <body>
     <div class="container mt-5">
-        <h1 class="text-center">Registrar seguimiento para {{ bitacora.nombre_frijol }}</h1>
+        <h1 class="text-center">Registrar seguimiento para {{ planta.nombre }}</h1>
         <p class="text-center text-muted">Completa la información diaria del crecimiento de tu planta 🌱</p>
 
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
             {{ form.non_field_errors }}
-            
-            {% for field in form %}
-                <div class="mb-3">
-                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-                    {{ field }}
-                    {% if field.errors %}
-                        <ul class="errorlist">
-                            {% for error in field.errors %}
-                                <li>{{ error }}</li>
-                            {% endfor %}
-                        </ul>
-                    {% endif %}
-                </div>
-            {% endfor %}
 
-            <button type="submit" class="btn btn-success w-100 mt-3">💧 Registrar seguimiento</button>
-            <a href="{% url 'bitacoras' %}" class="btn btn-secondary w-100 mt-2">⬅ Volver</a>
+            <!-- Campo: Fecha de seguimiento -->
+            <div class="mb-3">
+                <label for="id_fecha" class="form-label">📅 Fecha de seguimiento</label>
+                {{ form.fecha }}
+            </div>
 
+            <!-- Campo: Número de día -->
+            <div class="mb-3">
+                <label for="id_numero_dia" class="form-label">🔢 Número de día</label>
+                {{ form.numero_dia }}
+            </div>
+
+            <!-- Campo: Altura -->
+            <div class="mb-3">
+                <label for="id_altura" class="form-label">🌿 Altura (cm)</label>
+                {{ form.altura }}
+            </div>
+
+            <!-- Campo: Método de riego -->
+            <div class="mb-3">
+                <label for="id_metodo_riego" class="form-label">💧 Método de riego</label>
+                {{ form.metodo_riego }}
+            </div>
+
+            <!-- Campo: Descripción del avance -->
+            <div class="mb-3">
+                <label for="id_descripcion_avance" class="form-label">🪴 Descripción del avance</label>
+                {{ form.descripcion_avance }}
+            </div>
+
+            <!-- Campo: Cantidad de agua -->
+            <div class="mb-3">
+                <label for="id_cantidad_agua" class="form-label">💦 Cantidad de agua (ml)</label>
+                {{ form.cantidad_agua }}
+            </div>
+
+            <!-- Campo: Foto -->
+            <div class="mb-3">
+                <label for="id_foto" class="form-label">📸 Foto</label>
+                {{ form.foto }}
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-3">🌻 Registrar seguimiento</button>
+            <a href="{% url 'detalle_bitacora' bitacora.id %}" class="btn btn-secondary w-100 mt-2">⬅ Volver</a>
         </form>
     </div>
 

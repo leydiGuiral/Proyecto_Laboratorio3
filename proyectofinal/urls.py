@@ -28,11 +28,19 @@ urlpatterns = [
     path('register/', views.register_view, name='register'),
     path('logout/', views.logout_view, name='logout'),
     path('home/', views.home_view, name='home'),
-    path('crear_bitacora/', views.crear_bitacora, name='crear_bitacora'),
+    path('bitacora/crear/<int:planta_id>/', views.crear_bitacora, name='crear_bitacora'),
     path('registrar_planta/', views.registrar_planta, name='registrar_planta'),
     path('plantas/', views.plantas_view, name='plantas'),
-    path('bitacoras/', views.bitacoras_view, name='bitacoras'),  # Ruta para ver las bitácoras
-    path('registrar_seguimiento/<int:bitacora_id>/', views.registrar_seguimiento, name='registrar_seguimiento'),
+    path('bitacora/<int:planta_id>/', views.bitacora_por_planta, name='bitacora_por_planta'),# Ruta para ver las bitácoras
+    path('planta/<int:planta_id>/grafica/', views.ver_grafica, name='ver_grafica'),
+    path('planta/<int:planta_id>/agregar_seguimiento/', views.agregar_seguimiento, name='agregar_seguimiento'),
+    path('planta/<int:planta_id>/bitacora/', views.bitacora_por_planta, name='bitacora_por_planta'),
+   path('bitacora/<int:bitacora_id>/', views.detalle_bitacora, name='detalle_bitacora'),
+    path('planta/<int:bitacora_id>/agregar_seguimiento/', views.agregar_seguimiento, name='agregar_seguimiento'),
+    path('bitacora/<int:bitacora_id>/agregar_seguimiento/', views.agregar_seguimiento, name='agregar_seguimiento'),
+
+    path('planta/<int:planta_id>/agregar_seguimiento/', views.agregar_seguimiento, name='agregar_seguimiento')
+
 ]
 
 # Servidor de archivos estáticos

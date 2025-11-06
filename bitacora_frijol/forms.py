@@ -5,29 +5,29 @@ class SeguimientoForm(forms.ModelForm):
     class Meta:
         model = Seguimiento
         fields = [
-            'dia',
+            'fecha',
+            'numero_dia',
             'altura',
             'metodo_riego',
-            'observacion',
-            'descripcion',
-            'estado',
+            'descripcion_avance',
             'cantidad_agua',
-            'fecha_riego',
             'foto',
         ]
         widgets = {
-            'fecha_riego': forms.DateInput(attrs={'type': 'date'}),
-            'observacion': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Ejemplo: La planta creció 2 cm...'}),
-            'descripcion': forms.Textarea(attrs={'rows': 2, 'placeholder': 'Descripción breve del seguimiento'}),
+            'fecha': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
+            'numero_dia': forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'Ejemplo: 3'}),
+            'altura': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'placeholder': 'Altura en cm'}),
+            'metodo_riego': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ejemplo: Manual, aspersión...'}),
+            'descripcion_avance': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Describe el progreso de la planta 🌱'}),
+            'cantidad_agua': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'placeholder': 'Cantidad en ml'}),
+            'foto': forms.ClearableFileInput(attrs={'class': 'form-control'}),
         }
         labels = {
-            'dia': 'Número de día',
+            'fecha': 'Fecha de seguimiento',
+            'numero_dia': 'Número de día',
             'altura': 'Altura (cm)',
             'metodo_riego': 'Método de riego',
-            'observacion': 'Observación',
-            'descripcion': 'Descripción del avance',
-            'estado': 'Estado general',
+            'descripcion_avance': 'Descripción del avance',
             'cantidad_agua': 'Cantidad de agua (ml)',
-            'fecha_riego': 'Fecha del seguimiento',
             'foto': 'Foto diaria',
         }
